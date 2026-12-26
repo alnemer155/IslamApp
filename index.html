@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أذكار وأدعية | عداد سورة الإخلاص والأدعية</title>
+  <meta name="description" content="موقع أذكار وأدعية يضم عداد قراءة سورة الإخلاص 30 مرة، دعاء العهد، دعاء الصباح، وزيارة عاشوراء." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">۞</div>
+        <span class="brand-title">أذكار وأدعية</span>
+      </div>
+      <div class="toolbar-group">
+        <button id="backBtn" class="icon-btn" type="button" style="display: none;">
+          <span>↩</span>
+          <span>الرئيسية</span>
+        </button>
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="تبديل المظهر">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">ليلي</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- الصفحة الأولى -->
+    <main id="homeView" class="view active">
+      <section class="hero-card">
+        <div class="hero-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <h1 class="hero-title">الورد اليومي والأدعية</h1>
+        <p class="hero-sub">اختر من الأقسام التالية للبدء بالقراءة أو التسبيح</p>
+      </section>
+
+      <nav class="menu-grid" aria-label="القائمة الرئيسية">
+        <button class="menu-card" type="button" data-nav="counterView">
+          <div class="menu-right">
+            <div class="menu-icon">📿</div>
+            <div>
+              <div class="menu-title">عداد</div>
+              <div class="menu-desc">قراءة سورة الإخلاص (قل هو الله أحد) ٣٠ مرة</div>
+            </div>
+          </div>
+          <span class="menu-arrow">←</span>
+        </button>
+
+        <button class="menu-card" type="button" data-nav="ahdView">
+          <div class="menu-right">
+            <div class="menu-icon gold">📖</div>
+            <div>
+              <div class="menu-title">دعاء العهد</div>
+              <div class="menu-desc">قراءة دعاء العهد مع التحكم بحجم الخط</div>
+            </div>
+          </div>
+          <span class="menu-arrow">←</span>
+        </button>
+
+        <button class="menu-card" type="button" data-nav="duasView">
+          <div class="menu-right">
+            <div class="menu-icon">🤲</div>
+            <div>
+              <div class="menu-title">أدعية</div>
+              <div class="menu-desc">دعاء الصباح وزيارة عاشوراء</div>
+            </div>
+          </div>
+          <span class="menu-arrow">←</span>
+        </button>
+      </nav>
+    </main>
+
+    <!-- صفحة العداد -->
+    <section id="counterView" class="view">
+      <div class="page-header">
+        <h2 class="page-title">عداد سورة الإخلاص</h2>
+      </div>
+
+      <div class="panel">
+        <div class="surah-box">
+          <span class="surah-name">سورة الإخلاص</span>
+          <p class="surah-text">
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br />
+            قُلْ هُوَ اللَّهُ أَحَدٌ <span class="surah-ayah-num">﴿١﴾</span>
+            اللَّهُ الصَّمَدُ <span class="surah-ayah-num">﴿٢﴾</span>
+            لَمْ يَلِدْ وَلَمْ يُولَدْ <span class="surah-ayah-num">﴿٣﴾</span>
+            وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ <span class="surah-ayah-num">﴿٤﴾</span>
+          </p>
+        </div>
+
+        <div class="counter-stage">
+          <div id="completeBanner" class="complete-banner">
+            تقبل الله طاعتكم! أتممت قراءة سورة الإخلاص ٣٠ مرة.
+          </div>
+
+          <div class="ring-wrap" id="ringTapArea">
+            <svg class="ring-svg" width="210" height="210" viewBox="0 0 210 210">
+              <circle class="ring-bg" cx="105" cy="105" r="94"></circle>
+              <circle id="ringProgress" class="ring-progress" cx="105" cy="105" r="94" stroke-dasharray="590.62" stroke-dashoffset="590.62"></circle>
+            </svg>
+            <button id="counterBtn" class="counter-btn" type="button" aria-label="زيادة العداد">
+              <span id="counterValue" class="counter-number">0</span>
+              <span class="counter-target">من ٣٠</span>
+            </button>
+          </div>
+
+          <div class="counter-actions">
+            <button id="decrementBtn" class="icon-btn" type="button">إنقاص ١</button>
+            <button id="resetCounterBtn" class="icon-btn" type="button">إعادة تعيين</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- صفحة دعاء العهد -->
+    <section id="ahdView" class="view">
+      <div class="page-header">
+        <h2 class="page-title">دعاء العهد</h2>
+      </div>
+      <div class="panel" data-dua-key="ahd">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button class="icon-btn font-dec" type="button">تصغير الخط -</button>
+            <button class="icon-btn font-inc" type="button">تكبير الخط +</button>
+          </div>
+          <button class="icon-btn toggle-editor" type="button">تعديل / لصق النص الكامل</button>
+        </div>
+        <div class="dua-content" id="duaText-ahd"></div>
+        <div class="dua-note">
+          يمكنك لصق النص الكامل المعتمد لديك عبر زر «تعديل / لصق النص الكامل» أعلاه ليتم حفظه تلقائياً في متصفحك.
+        </div>
+        <div class="editor-box">
+          <textarea class="editor-textarea" aria-label="نص دعاء العهد"></textarea>
+          <button class="primary-btn save-dua" type="button">حفظ النص</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- صفحة قائمة الأدعية -->
+    <section id="duasView" class="view">
+      <div class="page-header">
+        <h2 class="page-title">أدعية</h2>
+      </div>
+      <div class="menu-grid">
+        <button class="menu-card" type="button" data-nav="sabahView">
+          <div class="menu-right">
+            <div class="menu-icon gold">🌅</div>
+            <div>
+              <div class="menu-title">دعاء الصباح</div>
+              <div class="menu-desc">دعاء الصباح المروي عن الإمام علي (ع)</div>
+            </div>
+          </div>
+          <span class="menu-arrow">←</span>
+        </button>
+
+        <button class="menu-card" type="button" data-nav="ashuraView">
+          <div class="menu-right">
+            <div class="menu-icon">🏴</div>
+            <div>
+              <div class="menu-title">زيارة عاشوراء</div>
+              <div class="menu-desc">زيارة الإمام الحسين (ع) في يوم عاشوراء</div>
+            </div>
+          </div>
+          <span class="menu-arrow">←</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- صفحة دعاء الصباح -->
+    <section id="sabahView" class="view">
+      <div class="page-header">
+        <h2 class="page-title">دعاء الصباح</h2>
+        <button class="icon-btn" type="button" data-nav="duasView">العودة للأدعية</button>
+      </div>
+      <div class="panel" data-dua-key="sabah">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button class="icon-btn font-dec" type="button">تصغير الخط -</button>
+            <button class="icon-btn font-inc" type="button">تكبير الخط +</button>
+          </div>
+          <button class="icon-btn toggle-editor" type="button">تعديل / لصق النص الكامل</button>
+        </div>
+        <div class="dua-content" id="duaText-sabah"></div>
+        <div class="dua-note">
+          يمكنك لصق النص الكامل المعتمد لديك عبر زر «تعديل / لصق النص الكامل» أعلاه ليتم حفظه تلقائياً في متصفحك.
+        </div>
+        <div class="editor-box">
+          <textarea class="editor-textarea" aria-label="نص دعاء الصباح"></textarea>
+          <button class="primary-btn save-dua" type="button">حفظ النص</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- صفحة زيارة عاشوراء -->
+    <section id="ashuraView" class="view">
+      <div class="page-header">
+        <h2 class="page-title">زيارة عاشوراء</h2>
+        <button class="icon-btn" type="button" data-nav="duasView">العودة للأدعية</button>
+      </div>
+      <div class="panel" data-dua-key="ashura">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button class="icon-btn font-dec" type="button">تصغير الخط -</button>
+            <button class="icon-btn font-inc" type="button">تكبير الخط +</button>
+          </div>
+          <button class="icon-btn toggle-editor" type="button">تعديل / لصق النص الكامل</button>
+        </div>
+        <div class="dua-content" id="duaText-ashura"></div>
+        <div class="dua-note">
+          يمكنك لصق النص الكامل المعتمد لديك عبر زر «تعديل / لصق النص الكامل» أعلاه ليتم حفظه تلقائياً في متصفحك.
+        </div>
+        <div class="editor-box">
+          <textarea class="editor-textarea" aria-label="نص زيارة عاشوراء"></textarea>
+          <button class="primary-btn save-dua" type="button">حفظ النص</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
