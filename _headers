@@ -8,3 +8,6 @@
 
 /app.js
   Cache-Control: public, max-age=604800
+
+/duas/*
+  Cache-Control: public, max-age=604800
